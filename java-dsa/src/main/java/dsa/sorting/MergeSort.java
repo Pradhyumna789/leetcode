@@ -12,8 +12,6 @@ public class MergeSort {
         return nums;
     }
 
-
-
     public static void merge(int[] nums, int left, int mid, int right) {
         int[] temp = new int[right - left + 1];
         int i = left;
