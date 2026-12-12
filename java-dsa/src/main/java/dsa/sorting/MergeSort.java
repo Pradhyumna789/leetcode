@@ -18,6 +18,7 @@ public class MergeSort {
         int j = mid + 1;
         int k = 0;
 
+        // Merge two sorted halves into a temporary array.
         while(i <= mid && j <= right) {
             if(nums[i] < nums[j]) {
                 temp[k] = nums[i];
@@ -53,6 +54,7 @@ public class MergeSort {
             return;
         }
 
+        // Divide the array until each subarray contains one element.
         int mid = (left + right) / 2;
         mergeSort(nums, left, mid);
         mergeSort(nums, mid + 1, right);

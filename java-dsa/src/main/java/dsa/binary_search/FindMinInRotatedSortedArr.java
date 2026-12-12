@@ -9,6 +9,7 @@ public class FindMinInRotatedSortedArr {
         while(low <= high) {
             int mid = (low + high) / 2;
             if(nums[low] <= nums[mid]) {
+                // The left half is sorted, so nums[low] is a candidate minimum.
                 ans = Math.min(ans, nums[low]);
                 low = mid + 1;
             } else {    

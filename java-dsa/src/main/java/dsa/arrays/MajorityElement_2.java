@@ -11,6 +11,7 @@ public class MajorityElement_2 {
 
         List<Integer> ans = new ArrayList<>();
 
+        // First pass: maintain at most two candidates using extended Boyer-Moore voting.
         for(int i = 0; i < n; i++) {
             if(cnt1 == 0 && nums[i] != ele2) {
                 ele1 = nums[i];
@@ -30,6 +31,7 @@ public class MajorityElement_2 {
 
         cnt1 = 0;
         cnt2 = 0;
+        // Second pass: verify that both candidates occur more than n / 3 times.
         for(int i = 0; i < n; i++) {
             if(ele1 == nums[i]) {
                 cnt1++;
@@ -49,5 +51,33 @@ public class MajorityElement_2 {
         }
 
         return ans;
+    }
+
+    public static void main(String[] args) {
+        MajorityElement_2 solution = new MajorityElement_2();
+
+        int[] nums1 = {3, 2, 3};
+        int[] nums2 = {1, 2, 3};
+        int[] nums3 = {1, 1, 1, 3, 3, 2, 2, 2};
+        int[] nums4 = {3};
+        int[] nums5 = {};
+
+        test(solution, nums1, Arrays.asList(3));
+        test(solution, nums2, Arrays.asList());
+        test(solution, nums3, Arrays.asList(1, 2));
+        test(solution, nums4, Arrays.asList(3));
+        test(solution, nums5, Arrays.asList());
+    }
+
+    private static void test(MajorityElement_2 solution, int[] nums, List<Integer> expected) {
+        List<Integer> actual = solution.majorityElement(nums);
+        boolean passed = actual.size() == expected.size()
+                && actual.containsAll(expected);
+
+        System.out.println("nums=" + Arrays.toString(nums));
+        System.out.println("Expected=" + expected);
+        System.out.println("Actual=" + actual);
+        System.out.println(passed ? "PASS" : "FAIL");
+        System.out.println();
     }
 }

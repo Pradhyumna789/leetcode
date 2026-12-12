@@ -15,6 +15,7 @@ class ReversePairs {
 
         count += mergeSort(nums, low, mid);
         count += mergeSort(nums, mid + 1, high);
+        // Count cross-half pairs while both halves are still unsorted.
         count += countPairs(nums, low, mid, high);
         merge(nums, low, mid, high); 
 
@@ -27,6 +28,7 @@ class ReversePairs {
         int j = mid + 1;
 
         while(i <= mid) {
+            // Move j forward until nums[i] is no longer greater than 2 * nums[j].
             while(j <= high && (long) nums[i] > 2L * nums[j]) {
                 j++;
             }
